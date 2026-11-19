@@ -15,7 +15,9 @@ p { line-height: 1.8; }
 a { color: var(--blue); }
 .intro p { font-size: 15px; }
 .controls, .playback { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.controls { margin-bottom: 12px; }
+.controls { margin-bottom: 8px; }
+.group-label { min-width: 74px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #696b65; }
+button.toggle { margin-left: 8px; }
 .playback { margin-top: 12px; }
 button { padding: 10px 14px; min-height: 42px; font: 13px Arial, sans-serif; color: var(--ink); background: transparent; border: 1px solid #b7b6ad; cursor: pointer; }
 button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -27,7 +29,12 @@ canvas { width: 100%; height: 100%; display: block; }
 label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 input { accent-color: var(--blue); min-height: 30px; }
 output { min-width: 18px; }
-.note { font-size: 13px; }
+.field-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 8px; }
+.field-notes div { min-width: 0; border-top: 1px solid #c9c6ba; padding-top: 10px; }
+.field-notes dt { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #696b65; margin-bottom: 6px; }
+.field-notes dd { margin: 0; font-size: 13px; line-height: 1.65; }
+.list { max-width: 760px; padding-left: 20px; font: 15px/1.8 Georgia, serif; }
+.small-list { font: 13px/1.7 Arial, sans-serif; }
 .small { font-size: 11px; color: #696b65; }
 .sketches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .photo { position: relative; aspect-ratio: 1.5; overflow: hidden; background: #ddd; }
@@ -41,6 +48,9 @@ article p { margin: 0 0 20px; }
   .stage { height: 360px; }
   .question { left: 22px; top: 25px; max-width: calc(100% - 44px); font-size: 25px; }
   .sketches { grid-template-columns: 1fr; gap: 15px; }
+  .field-notes { grid-template-columns: 1fr; gap: 12px; }
+  .group-label { min-width: 100%; }
+  button.toggle { margin-left: 0; }
 }
 @media print {
   .controls, .playback { display: none; }

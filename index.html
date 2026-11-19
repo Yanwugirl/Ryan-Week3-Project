@@ -16,21 +16,38 @@
 
 <section id="experiment" aria-label="Flight study">
 <div class="controls" role="group" aria-label="Choose a way of seeing">
+<span class="group-label">Lens</span>
 <button data-mode="observe" aria-pressed="true" aria-controls="flight q mode-note">Observe</button>
 <button data-mode="messenger" aria-pressed="false" aria-controls="flight q mode-note">Messenger</button>
 <button data-mode="motion" aria-pressed="false" aria-controls="flight q mode-note">Motion</button>
-<button id="context" aria-pressed="false" aria-controls="flight">Show environment</button>
+</div>
+<div class="controls" role="group" aria-label="Wind">
+<span class="group-label">Wind</span>
+<button data-wind="calm" aria-pressed="true" aria-controls="flight field-notes">Calm</button>
+<button data-wind="headwind" aria-pressed="false" aria-controls="flight field-notes">Headwind</button>
+<button data-wind="tailwind" aria-pressed="false" aria-controls="flight field-notes">Tailwind</button>
+<button data-wind="gusty" aria-pressed="false" aria-controls="flight field-notes">Gusty</button>
+</div>
+<div class="controls" role="group" aria-label="Rising air and visibility">
+<span class="group-label">Rising air</span>
+<button data-thermal="off" aria-pressed="true" aria-controls="flight field-notes">Off</button>
+<button data-thermal="on" aria-pressed="false" aria-controls="flight field-notes">On</button>
+<button id="context" class="toggle" aria-pressed="false" aria-controls="flight field-notes">Show environment</button>
 </div>
 <div class="stage">
-<canvas id="flight" role="img" aria-label="One imagined bird in flight. Choose Messenger for a symbolic sight line or Motion for recorded positions."></canvas>
+<canvas id="flight" role="img" aria-label="One imagined bird in flight. Wind and rising air change its speed, wingbeat and path. Choose Messenger for a symbolic sight line or Motion for recorded positions."></canvas>
 <div class="question" aria-live="polite"><span id="q">What do you see?</span></div>
 </div>
 <div class="playback">
 <button id="pause">Pause</button><button id="reset">Replay</button>
 <label id="sample-control" hidden>Recorded positions <input id="samples" type="range" min="4" max="12" value="8" aria-describedby="sampling-help"><output id="count" for="samples">8</output></label>
 </div>
-<p id="mode-note" class="note">Start with the movement itself. What makes you want to explain it?</p>
-<p id="sampling-help" class="small">An illustrative animation, not measured animal behaviour.</p>
+<dl id="field-notes" class="field-notes" aria-live="polite">
+<div><dt>In the animation</dt><dd id="note-animation"></dd></div>
+<div><dt>In real flight</dt><dd id="note-research"></dd></div>
+<div><dt>Through this lens</dt><dd id="mode-note"></dd></div>
+</dl>
+<p id="sampling-help" class="small">An illustrative animation, not measured animal behaviour. Wind and rising air change the flight even when the environment is hidden; the toggle only decides whether you can see the cause.</p>
 </section>
 
 <section id="process">
@@ -50,9 +67,32 @@
 <p>Ryan's account of bird divination introduces a different purpose for looking. In the belief described in class, divine beings were associated with an unseen sky. Birds could enter that space and were understood as messengers between human and divine worlds. Their significance was connected to their ability to fly and to the meanings people attached to the sky.</p>
 <p>Placing this beside motion analysis makes the role of interpretation more visible. One observer seeks a divine message; another studies the organisation of movement. The comparison concerns how purposes direct attention. It does not make divination and scientific measurement equivalent ways of establishing knowledge: their explanations depend on different methods and grounds for belief.</p>
 <p>The interactive study turns this question back towards the viewer. Switching lenses leaves the flight unchanged, while the sight line, sampled poses and accompanying question alter what becomes prominent. Changing the sample count also reveals a decision hidden inside the record. More positions can describe more of a movement, but they cannot establish a motive on their own.</p>
-<p>The environment control complicates the image further. Removing a setting makes the movement easier to isolate. Restoring it encourages connections, yet those connections still need evidence. This creates a useful tension: an isolated record can omit relevant relationships, while a richly contextual image can tempt us to invent them.</p>
+<p>The environment controls complicate the image further. In this revised version, wind and rising air change the flight itself. A headwind slows the crossing and quickens the wingbeat; gusts jolt the wings while the body stays level; a thermal turns forward flight into a climbing spiral. <em>Show environment</em> only decides whether the viewer can see these causes. With the environment hidden, the bird still slows, shakes or circles, and the movement seems to ask for an explanation that the screen does not give. With the environment shown, the drawn air offers one. This creates a useful tension: an isolated record can omit relevant relationships, while a richly contextual image can tempt us to accept the first explanation it offers.</p>
+<p>The Motion lens makes this concrete. Its positions are recorded at equal time steps, as a camera would record them. In a headwind they bunch together and the record ends before the bird has crossed; in a tailwind they spread apart; inside a thermal several of them pile up on top of each other. Read as data alone, the climbing bird seems almost to stall. The record is accurate about position and silent about air.</p>
+<p>The notes beneath the animation now follow every choice. They keep three things apart that are easy to blur: what the animation does, what studies of real birds report, and what the chosen lens encourages us to ask. The animation is designed, the research is evidence about real birds, and the lens is a habit of attention. Keeping them side by side lets the text explain the animation, and lets the animation test the text.</p>
 <p>The work has its own limits. Its bird follows a designed path, its setting is illustrative, and its observer is a contemporary figure rather than a reconstruction of an ancient diviner. A button cannot reproduce a belief system or a scientific practice. These choices make a question accessible while simplifying the histories behind it. The work therefore invites a more careful claim: seeing one aspect clearly can deepen understanding, provided the boundaries of that view remain visible.</p>
 </article>
+</section>
+
+<section id="revisions">
+<h2>Revisions after feedback</h2>
+<ul class="list">
+<li>Wind (calm, headwind, tailwind, gusty) and rising air now change the bird’s speed, wingbeat and path, instead of only decorating the scene.</li>
+<li><em>Show environment</em> now reveals or hides the causes of the movement. The effects remain either way.</li>
+<li>Field notes under the animation link each option to what the animation does, to research on real bird flight, and to the question each lens asks.</li>
+<li>The Motion lens records positions at equal time steps, so environmental effects become visible in the data.</li>
+<li>The reflection has been extended to discuss the environmental variables and the relationship between text and animation.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="list small-list">
+<li>British Ornithologists’ Union (2014) <a href="https://bou.org.uk/blog-eikenaar-wind-support-makes-migrants-restless/" target="_blank" rel="noopener">Wind support makes migrants restless</a>.</li>
+<li>Journal of Experimental Biology (2007) <a href="https://cob.silverchair.com/jeb/article/210/1/82/20271/Analyzing-the-effect-of-wind-on-flight-pitfalls" target="_blank" rel="noopener">Analyzing the effect of wind on flight: pitfalls and solutions</a>, 210(1), 82–90.</li>
+<li>University of Bristol (2020) <a href="https://www.bristol.ac.uk/news/2020/october/bio-inspired-flight.html" target="_blank" rel="noopener">Bird flight through gusts could inform bio-inspired aircraft</a>.</li>
+<li>Eötvös Loránd University (2025) <a href="https://ttk.elte.hu/en/content/secrets-of-cross-country-flight-how-birds-master-thermal-currents-for-long-distance-travel.t.8283" target="_blank" rel="noopener">Secrets of cross-country flight: how birds master thermal currents</a>.</li>
+</ul>
 </section>
 </main>
 <script src="app.js"></script>
