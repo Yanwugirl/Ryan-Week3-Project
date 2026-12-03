@@ -235,79 +235,12 @@ const lensText = {
   motion: { title: 'How do its wings move?', color: '#234f85' }
 };
 
-const SOURCES = {
-  bou: '<a href="https://bou.org.uk/blog-eikenaar-wind-support-makes-migrants-restless/" target="_blank" rel="noopener">British Ornithologists’ Union, 2014</a>',
-  jeb: '<a href="https://cob.silverchair.com/jeb/article/210/1/82/20271/Analyzing-the-effect-of-wind-on-flight-pitfalls" target="_blank" rel="noopener">Journal of Experimental Biology, 2007</a>',
-  bristol: '<a href="https://www.bristol.ac.uk/news/2020/october/bio-inspired-flight.html" target="_blank" rel="noopener">University of Bristol, 2020</a>',
-  elte: '<a href="https://ttk.elte.hu/en/content/secrets-of-cross-country-flight-how-birds-master-thermal-currents-for-long-distance-travel.t.8283" target="_blank" rel="noopener">Eötvös Loránd University, 2025</a>'
-};
-
-// what the animation does under each condition
-const animationText = {
-  calm: 'In still air the bird crosses in about 14 seconds with a steady wingbeat.',
-  headwind: 'Against the wind, the crossing slows from about 14 to 20 seconds and the wings beat about one and a half times as often.',
-  tailwind: 'With the wind behind it, the crossing shortens to about 10 seconds and the wings beat less often.',
-  gusty: 'Sudden gusts jolt the wings, while the body and head stay almost level.',
-  thermal: 'Midway, the bird stops flapping, circles upwards in rising air and then glides out higher.'
-};
-
-// what studies of real birds report
-const researchText = {
-  calm: 'Even in still air, a flight path records where a bird went, not why it went there.',
-  headwind: 'Headwinds slow migrating birds down (' + SOURCES.bou + '). Flight theory predicts that birds should fly faster through the air in a headwind and slower in a tailwind, although this is harder to measure than it looks (' + SOURCES.jeb + ').',
-  tailwind: 'Many migrating birds prefer to set off with a tailwind rather than a headwind or strong crosswind (' + SOURCES.bou + ').',
-  gusty: 'In flight tests, a barn owl’s wings absorbed sudden gusts like a suspension system, keeping its head and torso steady (' + SOURCES.bristol + ').',
-  thermal: 'Soaring birds such as storks, eagles and vultures gain height in rising warm air and then glide, covering distance with little flapping (' + SOURCES.elte + ').'
-};
-
-function lensReading() {
-  const changed = wind !== 'calm' || thermal;
-  if (mode === 'observe') {
-    if (!changed) return 'Start with the movement itself. What makes you want to explain it?';
-    if (!environmentVisible) return 'Something is shaping this flight, but nothing on screen shows what. Turn on <em>Show environment</em> and compare.';
-    return 'The air is now drawn in. It offers a reason for what the bird is doing. Is it the only possible reason?';
-  }
-  if (mode === 'messenger') {
-    const signs = {
-      calm: 'Read as a sign, any turn or pause can seem to carry a message.',
-      headwind: 'Read as a sign, a slow and effortful crossing could look like reluctance.',
-      tailwind: 'Read as a sign, a swift and easy passage could look favourable.',
-      gusty: 'Read as a sign, sudden jolts could look like hesitation.'
-    };
-    let text = signs[wind];
-    if (thermal) text += ' A spiral climbing towards the sky could look like an answer from above.';
-    return text + ' This lens attends to the bird’s meaning, not to the air that moves it.';
-  }
-  // motion
-  const records = {
-    calm: 'Compare the recorded poses. Knowing where the bird moved does not establish why it moved.',
-    headwind: 'The recorded positions bunch together: in the same time steps the bird covers less ground, and the record ends before the crossing does. It measures the slowdown precisely, but the cause lies outside it.',
-    tailwind: 'The recorded positions spread apart: more ground in the same time, so fewer positions are needed to cross the frame.',
-    gusty: 'The positions hardly change, yet the wing poses vary. The record shows a steady body and wings taking the shocks.'
-  };
-  let text = records[wind];
-  if (thermal) text += ' Inside the loop, several positions pile up. Read as data alone, the bird seems to stall; seen with the air, it is climbing.';
-  return text;
-}
-
 function updateText() {
   const t = lensText[mode];
   document.querySelector('#q').textContent = t.title;
   document.querySelector('.question').style.color = t.color;
   document.querySelector('#sample-control').hidden = mode !== 'motion';
 
-  const anim = [animationText[wind]];
-  const research = [researchText[wind]];
-  if (thermal) {
-    anim.push(animationText.thermal);
-    research.push(researchText.thermal);
-  }
-  if (!environmentVisible && (wind !== 'calm' || thermal)) {
-    anim.push('The environment is hidden, so the cause is not drawn.');
-  }
-  document.querySelector('#note-animation').textContent = anim.join(' ');
-  document.querySelector('#note-research').innerHTML = research.join(' ');
-  document.querySelector('#mode-note').innerHTML = lensReading();
 }
 
 // ---------- controls ----------
