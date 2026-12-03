@@ -23,16 +23,16 @@
 </div>
 <div class="controls" role="group" aria-label="Wind">
 <span class="group-label">Wind</span>
-<button data-wind="calm" aria-pressed="true" aria-controls="flight field-notes">Calm</button>
-<button data-wind="headwind" aria-pressed="false" aria-controls="flight field-notes">Headwind</button>
-<button data-wind="tailwind" aria-pressed="false" aria-controls="flight field-notes">Tailwind</button>
-<button data-wind="gusty" aria-pressed="false" aria-controls="flight field-notes">Gusty</button>
+<button data-wind="calm" aria-pressed="true" aria-controls="flight">Calm</button>
+<button data-wind="headwind" aria-pressed="false" aria-controls="flight">Headwind</button>
+<button data-wind="tailwind" aria-pressed="false" aria-controls="flight">Tailwind</button>
+<button data-wind="gusty" aria-pressed="false" aria-controls="flight">Gusty</button>
 </div>
 <div class="controls" role="group" aria-label="Rising air and visibility">
 <span class="group-label">Rising air</span>
-<button data-thermal="off" aria-pressed="true" aria-controls="flight field-notes">Off</button>
-<button data-thermal="on" aria-pressed="false" aria-controls="flight field-notes">On</button>
-<button id="context" class="toggle" aria-pressed="false" aria-controls="flight field-notes">Show environment</button>
+<button data-thermal="off" aria-pressed="true" aria-controls="flight">Off</button>
+<button data-thermal="on" aria-pressed="false" aria-controls="flight">On</button>
+<button id="context" class="toggle" aria-pressed="false" aria-controls="flight">Show environment</button>
 </div>
 <div class="stage">
 <canvas id="flight" role="img" aria-label="One imagined bird in flight. Wind and rising air change its speed, wingbeat and path. Choose Messenger for a symbolic sight line or Motion for recorded positions."></canvas>
@@ -40,14 +40,8 @@
 </div>
 <div class="playback">
 <button id="pause">Pause</button><button id="reset">Replay</button>
-<label id="sample-control" hidden>Recorded positions <input id="samples" type="range" min="4" max="12" value="8" aria-describedby="sampling-help"><output id="count" for="samples">8</output></label>
+<label id="sample-control" hidden>Recorded positions <input id="samples" type="range" min="4" max="12" value="8"><output id="count" for="samples">8</output></label>
 </div>
-<dl id="field-notes" class="field-notes" aria-live="polite">
-<div><dt>In the animation</dt><dd id="note-animation"></dd></div>
-<div><dt>In real flight</dt><dd id="note-research"></dd></div>
-<div><dt>Through this lens</dt><dd id="mode-note"></dd></div>
-</dl>
-<p id="sampling-help" class="small">An illustrative animation, not measured animal behaviour. Wind and rising air change the flight even when the environment is hidden; the toggle only decides whether you can see the cause.</p>
 </section>
 
 <section id="process">
@@ -70,26 +64,6 @@
 </article>
 </section>
 
-<section id="revisions">
-<h2>Revisions after feedback</h2>
-<ul class="list">
-<li>Wind (calm, headwind, tailwind, gusty) and rising air now change the bird’s speed, wingbeat and path, instead of only decorating the scene.</li>
-<li><em>Show environment</em> now reveals or hides the causes of the movement. The effects remain either way.</li>
-<li>Field notes under the animation link each option to what the animation does, to research on real bird flight, and to the question each lens asks.</li>
-<li>The Motion lens records positions at equal time steps, so environmental effects become visible in the data.</li>
-<li>The reflection is my original Week 3 text, with grammar corrected.</li>
-</ul>
-</section>
-
-<section id="sources">
-<h2>Sources</h2>
-<ul class="list small-list">
-<li>British Ornithologists’ Union (2014) <a href="https://bou.org.uk/blog-eikenaar-wind-support-makes-migrants-restless/" target="_blank" rel="noopener">Wind support makes migrants restless</a>.</li>
-<li>Journal of Experimental Biology (2007) <a href="https://cob.silverchair.com/jeb/article/210/1/82/20271/Analyzing-the-effect-of-wind-on-flight-pitfalls" target="_blank" rel="noopener">Analyzing the effect of wind on flight: pitfalls and solutions</a>, 210(1), 82–90.</li>
-<li>University of Bristol (2020) <a href="https://www.bristol.ac.uk/news/2020/october/bio-inspired-flight.html" target="_blank" rel="noopener">Bird flight through gusts could inform bio-inspired aircraft</a>.</li>
-<li>Eötvös Loránd University (2025) <a href="https://ttk.elte.hu/en/content/secrets-of-cross-country-flight-how-birds-master-thermal-currents-for-long-distance-travel.t.8283" target="_blank" rel="noopener">Secrets of cross-country flight: how birds master thermal currents</a>.</li>
-</ul>
-</section>
 </main>
 <script src="app.js"></script>
 </body>
